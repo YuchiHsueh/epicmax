@@ -1,0 +1,60 @@
+---
+import { Picture } from 'astro:assets';
+import { photosFor } from '../lib/photos';
+import { reserveUrl } from '../data/content';
+
+const { sport } = Astro.props;
+const photos = photosFor(sport.id).slice(0, 3);
+// Always render 3 slots so the layout looks right before photos arrive
+const slots = Array.from({ length: 3 }, (_, i) => photos[i]);
+const onlyOne = photos.length === 1;
+---
+
+<section id={sport.id} class={`sport sport--${sport.theme}`}>
+  <div class="wrap">
+    <header class="sport__head">
+      <span class="eyebrow">{sport.kicker}</span>
+      <h2>{sport.title}</h2>
+      <p class="sport__intro">{sport.intro}</p>
+    </header>
+
+    <div class={`gallery ${onlyOne ? 'gallery--one' : ''}`}>
+      {(onlyOne ? [photos[0]] : slots).map((photo, i) => (
+        <figure>
+          {photo ? (
+            <Picture
+              src={photo}
+              alt={`${sport.title} en EpicMax, foto ${i + 1}`}
+              formats={['avif', 'webp']}
+              widths={[600, 1000, 1600]}
+              sizes="(max-width: 700px) 100vw, 66vw"
+              loading="lazy"
+            />
+          ) : (
+            <div class="placeholder">Foto: {sport.id}-{i + 1}</div>
+          )}
+        </figure>
+      ))}
+    </div>
+
+    <ul class="features">
+      {sport.features.map((f) => (
+        <li>
+          <h3>{f.title}</h3>
+          <p>{f.text}</p>
+        </li>
+      ))}
+    </ul>
+
+    <div class="sport__foot">
+      <dl class="hours">
+        {sport.hours.map(([d, h]) => (
+          <div><dt>{d}</dt><dd>{h}</dd></div>
+        ))}
+      </dl>
+      <a class="btn btn--solid" href={reserveUrl(sport.label.toLowerCase())} target="_blank" rel="noopener">
+        Reservar cancha de {sport.label}
+      </a>
+    </div>
+  </div>
+</section>

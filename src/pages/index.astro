@@ -1,0 +1,80 @@
+---
+import { Image, Picture } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import SportSection from '../components/SportSection.astro';
+import { photosFor } from '../lib/photos';
+import { site, sports } from '../data/content';
+import wordmark from '../assets/logos/wordmark.png';
+import icon from '../assets/logos/icon.png';
+
+const hero = photosFor('hero')[0];
+---
+
+<Layout>
+  <header class="header">
+    <a href="#top" aria-label="EpicMax — inicio"><Image src={icon} alt="EpicMax" height={68} /></a>
+    <nav>
+      <a href="#padel">Padel</a>
+      <a href="#tennis">Tennis</a>
+      <a href="#contacto">Contacto</a>
+      <a class="btn" href="#elegi">Reservar</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      {hero ? (
+        <div class="hero__bg">
+          <Picture src={hero} alt="" formats={['avif', 'webp']} widths={[800, 1400, 2200]} sizes="100vw" loading="eager" fetchpriority="high" />
+        </div>
+      ) : (
+        <div class="hero__bg hero__bg--fallback"></div>
+      )}
+      <div>
+        <Image class="hero__logo" src={wordmark} alt="EpicMax" widths={[400, 800, 1040]} sizes="(max-width: 700px) 78vw, 520px" loading="eager" />
+        <p>{site.tagline}</p>
+        <div class="hero__cta">
+          <a class="btn btn--solid" href="#padel">Padel</a>
+          <a class="btn" href="#tennis">Tennis</a>
+        </div>
+      </div>
+      <span class="hero__scroll" aria-hidden="true"></span>
+    </section>
+
+    <section class="picker" id="elegi">
+      <div class="wrap">
+        <span class="eyebrow" style="text-align:center">Elegí tu deporte</span>
+        <div class="picker__row" style="margin-top:2rem">
+          {sports.map((s) => (
+            <a class="badge" href={`#${s.id}`}>
+              <span>{s.label}<small>Reservar</small></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {sports.map((s) => <SportSection sport={s} />)}
+  </main>
+
+  <footer class="footer" id="contacto">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div>
+          <Image src={wordmark} alt="EpicMax" height={88} />
+          <p style="margin-top:1rem">{site.tagline}</p>
+        </div>
+        <div>
+          <h4>Ubicación</h4>
+          <p>{site.address}</p>
+        </div>
+        <div>
+          <h4>Seguinos</h4>
+          <p><a href={site.instagramUrl} target="_blank" rel="noopener">{site.instagram}</a></p>
+          <p><a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener">WhatsApp</a></p>
+        </div>
+      </div>
+      <div class="footer__legal">© {new Date().getFullYear()} {site.name}. Todos los derechos reservados.</div>
+    </div>
+  </footer>
+</Layout>
