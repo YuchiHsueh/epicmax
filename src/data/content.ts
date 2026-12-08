@@ -7,14 +7,16 @@ export const site = {
   description: 'Canchas de padel y tenis. Reservá tu cancha en EpicMax.',
   tagline: 'Donde el juego se disfruta más.',
   address: 'Dirección a confirmar',
-  instagram: '@epicmax',
-  instagramUrl: 'https://instagram.com/epicmax',
-  // WhatsApp number in international format, digits only (e.g. 5491155551234)
-  whatsapp: '5491100000000',
+  instagram: '@epicmax.ok',
+  instagramUrl: 'https://www.instagram.com/epicmax.ok',
+  // WhatsApp number in international format, digits only
+  whatsapp: '5491123533667',
+  // Booking site (Wona Sports) — tracking params (utm/fbclid) removed
+  bookingUrl: 'https://booking.wonasports.com/profile/EpicMax/97416ac0f58056947e2eb5d5d253d4f2',
 };
 
-export const reserveUrl = (sport: string) =>
-  `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hola! Quiero reservar una cancha de ${sport}.`)}`;
+export const whatsappUrl = (message = 'Hola! Quisiera hacer una consulta.') =>
+  `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
 
 export const sports = [
   {

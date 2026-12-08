@@ -3,7 +3,7 @@ import { Image, Picture } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import SportSection from '../components/SportSection.astro';
 import { photosFor } from '../lib/photos';
-import { site, sports } from '../data/content';
+import { site, sports, whatsappUrl } from '../data/content';
 import wordmark from '../assets/logos/wordmark.png';
 import icon from '../assets/logos/icon.png';
 
@@ -17,7 +17,7 @@ const hero = photosFor('hero')[0];
       <a href="#padel">Padel</a>
       <a href="#tennis">Tennis</a>
       <a href="#contacto">Contacto</a>
-      <a class="btn" href="#elegi">Reservar</a>
+      <a class="btn" href={site.bookingUrl} target="_blank" rel="noopener">Reservar</a>
     </nav>
   </header>
 
@@ -71,7 +71,7 @@ const hero = photosFor('hero')[0];
         <div>
           <h4>Seguinos</h4>
           <p><a href={site.instagramUrl} target="_blank" rel="noopener">{site.instagram}</a></p>
-          <p><a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener">WhatsApp</a></p>
+          <p><a href={whatsappUrl()} target="_blank" rel="noopener">WhatsApp</a></p>
         </div>
       </div>
       <div class="footer__legal">© {new Date().getFullYear()} {site.name}. Todos los derechos reservados.</div>

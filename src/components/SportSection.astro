@@ -1,7 +1,7 @@
 ---
 import { Picture } from 'astro:assets';
 import { photosFor } from '../lib/photos';
-import { reserveUrl } from '../data/content';
+import { site, whatsappUrl } from '../data/content';
 
 const { sport } = Astro.props;
 const photos = photosFor(sport.id).slice(0, 3);
@@ -52,9 +52,14 @@ const onlyOne = photos.length === 1;
           <div><dt>{d}</dt><dd>{h}</dd></div>
         ))}
       </dl>
-      <a class="btn btn--solid" href={reserveUrl(sport.label.toLowerCase())} target="_blank" rel="noopener">
-        Reservar cancha de {sport.label}
-      </a>
+      <div class="sport__actions">
+        <a class="btn btn--solid" href={site.bookingUrl} target="_blank" rel="noopener">
+          Reservar cancha de {sport.label}
+        </a>
+        <a class="btn" href={whatsappUrl(`Hola! Quisiera consultar por ${sport.label}.`)} target="_blank" rel="noopener">
+          WhatsApp
+        </a>
+      </div>
     </div>
   </div>
 </section>
