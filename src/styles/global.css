@@ -188,3 +188,26 @@ a { color: inherit; text-decoration: none; }
 .band::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgb(0 25 18 / 0.7), rgb(0 25 18 / 0.55)); }
 .band h2 { margin: 0 0 1rem; font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.05; letter-spacing: -0.02em; }
 .band p { margin: 0 0 2rem; color: rgb(255 255 255 / 0.85); font-weight: 300; font-size: 1.15rem; }
+
+/* ---------- Location ---------- */
+.location { background: var(--green); padding: clamp(4.5rem, 10vw, 7rem) 0; }
+.location__grid { display: grid; gap: 3rem; grid-template-columns: 1fr 1.4fr; align-items: center; }
+.location h2 { margin: 0 0 1rem; font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1; font-weight: 700; letter-spacing: -0.02em; }
+.location__name { margin: 0 0 1.75rem; font-size: 1.2rem; font-weight: 300; color: var(--muted-dark); }
+.location .hours { margin-bottom: 2rem; }
+.location .hours dt { color: var(--muted-dark); }
+.location__actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.location__map { aspect-ratio: 4 / 3; border: 1px solid var(--green-line); background: var(--green-deep); }
+.location__map iframe { width: 100%; height: 100%; border: 0; display: block; }
+@media (max-width: 800px) { .location__grid { grid-template-columns: 1fr; } .location__map { aspect-ratio: 1; } }
+
+/* ---------- Sticky WhatsApp ---------- */
+.wa-float {
+  position: fixed; z-index: 60;
+  right: max(1.1rem, env(safe-area-inset-right)); bottom: max(1.1rem, env(safe-area-inset-bottom));
+  display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%;
+  background: #25d366; color: #fff; box-shadow: 0 6px 20px rgb(0 0 0 / 0.35);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.wa-float:hover { transform: scale(1.08); box-shadow: 0 8px 26px rgb(0 0 0 / 0.45); }
+.wa-float:focus-visible { outline-color: #fff; }

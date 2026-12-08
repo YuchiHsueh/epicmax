@@ -7,7 +7,12 @@ export const site = {
   title: 'EpicMax — Padel & Tennis',
   description: 'Canchas de padel y tenis. Reservá tu cancha en EpicMax.',
   tagline: 'Donde el juego se disfruta más.',
-  address: 'Dirección a confirmar',
+  placeName: 'EpicMax Club Deportivo',
+  address: 'Av. del Libertador 661, Vicente López, Buenos Aires',
+  mapsUrl: 'https://maps.app.goo.gl/hMV8E6zzq4FgR6LJ8',
+  directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=-34.5283579,-58.470482',
+  mapEmbedUrl:
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3286.995047227759!2d-58.47305692372575!3d-34.528353453522605!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bcb7000bc55c2b%3A0xc9aadc9ec127569e!2sEpicMax%20Club%20Deportivo!5e0!3m2!1ses!2sar!4v1796758322718!5m2!1ses!2sar',
   instagram: '@epicmax.ok',
   instagramUrl: 'https://www.instagram.com/epicmax.ok',
   // WhatsApp number in international format, digits only

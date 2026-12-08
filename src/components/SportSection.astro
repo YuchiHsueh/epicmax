@@ -1,6 +1,6 @@
 ---
 import Mosaic from './Mosaic.astro';
-import { site, whatsappUrl } from '../data/content';
+import { site } from '../data/content';
 
 const { sport } = Astro.props;
 ---
@@ -24,24 +24,21 @@ const { sport } = Astro.props;
       ))}
     </ul>
 
-    <div class="sport__foot">
-      {sport.hours.length > 0 ? (
-        <dl class="hours">
-          {sport.hours.map(([d, h]) => (
-            <div><dt>{d}</dt><dd>{h}</dd></div>
-          ))}
-        </dl>
-      ) : <span></span>}
-      <div class="sport__actions">
+    {(sport.hours.length > 0 || sport.booking) && (
+      <div class="sport__foot">
+        {sport.hours.length > 0 ? (
+          <dl class="hours">
+            {sport.hours.map(([d, h]) => (
+              <div><dt>{d}</dt><dd>{h}</dd></div>
+            ))}
+          </dl>
+        ) : <span></span>}
         {sport.booking && (
           <a class="btn btn--solid" href={site.bookingUrl} target="_blank" rel="noopener">
             Reservar cancha de {sport.label}
           </a>
         )}
-        <a class={`btn ${sport.booking ? '' : 'btn--solid'}`} href={whatsappUrl(`Hola! Quisiera consultar por ${sport.label}.`)} target="_blank" rel="noopener">
-          WhatsApp
-        </a>
       </div>
-    </div>
+    )}
   </div>
 </section>
