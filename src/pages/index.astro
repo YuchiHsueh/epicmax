@@ -2,12 +2,14 @@
 import { Image, Picture } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import SportSection from '../components/SportSection.astro';
-import { photosFor } from '../lib/photos';
-import { site, sports, whatsappUrl } from '../data/content';
+import { photo } from '../lib/photos';
+import { site, sports, whatsappUrl, heroPhoto, bandPhoto } from '../data/content';
 import wordmark from '../assets/logos/wordmark.png';
 import icon from '../assets/logos/icon.png';
 
-const hero = photosFor('hero')[0];
+const hero = photo(heroPhoto);
+const band = photo(bandPhoto);
+const picker = sports.filter((s) => s.booking);
 ---
 
 <Layout>
@@ -16,6 +18,7 @@ const hero = photosFor('hero')[0];
     <nav>
       <a href="#padel">Padel</a>
       <a href="#tennis">Tennis</a>
+      <a href="#tienda">Tienda</a>
       <a href="#contacto">Contacto</a>
       <a class="btn" href={site.bookingUrl} target="_blank" rel="noopener">Reservar</a>
     </nav>
@@ -45,7 +48,7 @@ const hero = photosFor('hero')[0];
       <div class="wrap">
         <span class="eyebrow" style="text-align:center">Elegí tu deporte</span>
         <div class="picker__row" style="margin-top:2rem">
-          {sports.map((s) => (
+          {picker.map((s) => (
             <a class="badge" href={`#${s.id}`}>
               <span>{s.label}<small>Reservar</small></span>
             </a>
@@ -55,6 +58,19 @@ const hero = photosFor('hero')[0];
     </section>
 
     {sports.map((s) => <SportSection sport={s} />)}
+
+    <section class="band">
+      {band && (
+        <div class="band__bg">
+          <Picture src={band} alt="" formats={['avif', 'webp']} widths={[800, 1400, 2200]} sizes="100vw" loading="lazy" />
+        </div>
+      )}
+      <div>
+        <h2>Te esperamos en EpicMax</h2>
+        <p>Elegí tu horario y reservá tu cancha en segundos.</p>
+        <a class="btn btn--solid" href={site.bookingUrl} target="_blank" rel="noopener">Reservar ahora</a>
+      </div>
+    </section>
   </main>
 
   <footer class="footer" id="contacto">

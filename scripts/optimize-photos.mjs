@@ -14,6 +14,7 @@ const MAX = 2400;
 const QUALITY = 80;
 const exts = new Set(['.jpg', '.jpeg', '.png', '.heic', '.tif', '.tiff', '.webp']);
 
+await mkdir(SRC, { recursive: true });
 await mkdir(OUT, { recursive: true });
 const files = (await readdir(SRC)).filter((f) => exts.has(parse(f).ext.toLowerCase()));
 

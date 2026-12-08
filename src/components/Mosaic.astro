@@ -1,0 +1,31 @@
+---
+import { Picture } from 'astro:assets';
+import { photo } from '../lib/photos';
+
+// items: [{ name: 'padel26', alt: '…', pos?: 'center 25%' }]
+// Layout (see .mosaic in global.css): 1 large, 2 small, 2 wide, 2 small.
+const { items } = Astro.props;
+---
+
+<div class="mosaic">
+  {items.map((it) => {
+    const img = photo(it.name);
+    return (
+      <figure>
+        {img ? (
+          <Picture
+            src={img}
+            alt={it.alt}
+            formats={['avif', 'webp']}
+            widths={[500, 900, 1400]}
+            sizes="(max-width: 700px) 100vw, 50vw"
+            loading="lazy"
+            style={`object-position: ${it.pos ?? 'center'}`}
+          />
+        ) : (
+          <div class="placeholder">Foto: {it.name}</div>
+        )}
+      </figure>
+    );
+  })}
+</div>
