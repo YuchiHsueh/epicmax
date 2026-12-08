@@ -28,7 +28,7 @@ const picker = sports.filter((s) => s.booking);
     <section class="hero">
       {hero ? (
         <div class="hero__bg">
-          <Picture src={hero} alt="" formats={['avif', 'webp']} widths={[800, 1400, 2200]} sizes="100vw" loading="eager" fetchpriority="high" />
+          <Picture src={hero} alt="" formats={['avif', 'webp']} fallbackFormat="webp" widths={[800, 1400, 2200]} sizes="100vw" loading="eager" fetchpriority="high" />
         </div>
       ) : (
         <div class="hero__bg hero__bg--fallback"></div>
@@ -62,7 +62,7 @@ const picker = sports.filter((s) => s.booking);
     <section class="band">
       {band && (
         <div class="band__bg">
-          <Picture src={band} alt="" formats={['avif', 'webp']} widths={[800, 1400, 2200]} sizes="100vw" loading="lazy" />
+          <Picture src={band} alt="" formats={['avif', 'webp']} fallbackFormat="webp" widths={[800, 1400, 2200]} sizes="100vw" loading="lazy" />
         </div>
       )}
       <div>
